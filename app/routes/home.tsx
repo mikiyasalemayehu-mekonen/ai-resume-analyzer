@@ -20,21 +20,22 @@ export default function Home() {
   useEffect(() => {
     if (!auth.isAuthenticated) navigate("/auth?next=/");
   }, [auth.isAuthenticated, "/auth?next=/"]);
-  return <main className="bg-[url('/images/bg-main.svg')] bg-cover">
-    <NavBar/>
-    <section className="main-section">
-      <div className="page-heading py-16">
-        <h1>Welcome to Resume Analyzer</h1>
-      <h2 >Smart feedback for your dream job!</h2>
-      </div>
-    {resumes.length > 0 && (
-      <div className="resume-section">
-        {resumes.map((resume) => (
-          <ResumeCard key={resume.id}  resume={resume}/>
-        ))}
-      </div>
-    )}
-  
-        </section>
-  </main>;
+  return (
+    <main className="bg-[url('/images/bg-main.svg')] bg-cover">
+      <NavBar />
+      <section className="main-section">
+        <div className="page-heading py-16">
+          <h1>Welcome to ResuAi</h1>
+          <h2>Smart feedback for your dream job!</h2>
+        </div>
+        {resumes.length > 0 && (
+          <div className="resume-section flex flex-row flex-wrap gap-4 justify-center">
+            {resumes.map((resume) => (
+              <ResumeCard key={resume.id} resume={resume} />
+            ))}
+          </div>
+        )}
+      </section>
+    </main>
+  );
 }
